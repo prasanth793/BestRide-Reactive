@@ -10,15 +10,15 @@ import java.net.URI;
 @Configuration
 public class RestTemplateConfig {
 
-    @Bean("geminirest")
-    public RestTemplate geminiRestTemplate(){
-        return new RestTemplate();
-       // return new RestTemplateBuilder().build();
-    }
-
-    @Bean("mapsrest")
-    public RestTemplate mapsRestTemplate(){
-        return new RestTemplate();
-//        return new RestTemplateBuilder().build();
-    }
+//    @Bean("geminirest")
+//    public RestTemplate geminiRestTemplate(){
+//        return new RestTemplate();
+//       // return new RestTemplateBuilder().build();
+//    }
+//
+//    @Bean("mapsrest")
+//    public RestTemplate mapsRestTemplate(){
+//        return new RestTemplate();
+////        return new RestTemplateBuilder().build();
+//    }
 }

@@ -1,6 +1,5 @@
 package com.service.bestride.service;
 
-import com.service.bestride.client.MapsClient;
 import com.service.bestride.data.App;
 import com.service.bestride.data.FareDetails;
 import com.service.bestride.data.TravelMode;
@@ -26,12 +25,6 @@ public class FareCalculatorServiceImpl implements FareCalculatorService {
 
     @Autowired
     private RapidoMongoRepository rapidoMongoRepository;
-
-    @Autowired
-    private GeminiService geminiService;
-
-    @Autowired
-    private MapsClient mapsClient;
 
     @Override
     public Flux<FareDetails> getOlaFare(String origin, String destination, int currentHour, Integer pincode, Double distance) {
