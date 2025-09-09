@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.Random;
 
 @RestController
 @RequestMapping("/rapido")
@@ -29,7 +31,8 @@ public class RapidoController {
         System.out.println("RapidoController::getRapidoFare::distance::"+distance);
 
         return fareCalculatorService.getRapidoFare(origin,destination, LocalDateTime.now().getHour(),
-                Integer.parseInt(pincode), Double.parseDouble(distance));
+                Integer.parseInt(pincode), Double.parseDouble(distance))
+                .delayElements(Duration.ofMillis(new Random().nextInt(200,1000)));
 
     }
 }

@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.Random;
 
 @RequestMapping("/uber")
 @RestController
@@ -30,6 +32,7 @@ public class UberController {
         System.out.println("UberController::getUberFare::distance::"+distance);
 
         return fareCalculatorService.getUberFare(origin,destination, LocalDateTime.now().getHour(),
-                Integer.parseInt(pincode), Double.parseDouble(distance));
+                Integer.parseInt(pincode), Double.parseDouble(distance))
+                .delayElements(Duration.ofMillis(new Random().nextInt(300,1000)));
     }
 }

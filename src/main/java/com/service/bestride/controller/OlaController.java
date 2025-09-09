@@ -12,6 +12,7 @@ import reactor.core.scheduler.Schedulers;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.Random;
 
 @RestController
 @RequestMapping("/ola")
@@ -34,7 +35,8 @@ public class OlaController {
         System.out.println("OlaController::getOlaFare::distance::"+distance);
 
         return fareCalculatorService.getOlaFare(origin,destination, LocalDateTime.now().getHour(),
-                Integer.parseInt(pincode), Double.parseDouble(distance));
+                Integer.parseInt(pincode), Double.parseDouble(distance))
+                .delayElements(Duration.ofMillis(new Random().nextInt(200,500)));
 
     }
 
